@@ -1,0 +1,12 @@
+smolagents-lmstudio-examples/
+├── README.md                     # Project documentation
+├── requirements.txt              # Python dependencies
+├── setup.py                      # Package setup script
+├── install.sh                    # Unix/Mac installation script
+├── install.bat                   # Windows installation script
+├── .gitignore                    # Git ignore file
+├── smolagents_rules.mdc          # Cursor rules for smolagents
+├── test_lm_studio_connection.py  # Script to test LM Studio connection
+├── local_llm_example.py          # Basic example of using a local LLM
+├── coding_assistant_agent.py     # Example of a coding assistant agent
+└── research_assistant_agent.py   # Example of a research assistant agent 
