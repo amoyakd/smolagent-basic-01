@@ -5,7 +5,7 @@ from smolagents import OpenAIServerModel, ToolCallingAgent
 # LM Studio typically runs on http://localhost:1234/v1
 model = OpenAIServerModel(
     model_id="local-model",  # This can be any name, LM Studio will use whatever model you have loaded
-    api_base="http://localhost:1234/v1",  # Default LM Studio API endpoint
+    api_base="http://127.0.0.1:1234/v1",  # Default LM Studio API endpoint
     api_key="not-needed",  # LM Studio doesn't require an API key by default
 )
 

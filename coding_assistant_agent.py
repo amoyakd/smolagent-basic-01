@@ -1,11 +1,15 @@
 import os
-from smolagents import OpenAIServerModel, ToolCallingAgent, tool
+
+from smolagents import OpenAIServerModel, ToolCallingAgent, tool, CodeAgent
 
 # Configure the model to use LM Studio's local API endpoint
 model = OpenAIServerModel(
     model_id="local-model",  # This will use whatever model you have loaded in LM Studio
-    api_base="http://localhost:1234/v1",  # Default LM Studio API endpoint
+    api_base="http://127.0.0.1:1234/v1",  # Default LM Studio API endpoint
     api_key="not-needed",  # LM Studio doesn't require an API key by default
+    max_tokens=512,
+    temperature=0.2,
+    extra_body={"enable_thinking": False},
 )
 
 # Define a tool that the agent can use to search for Python documentation
@@ -54,10 +58,12 @@ def chat_with_coding_assistant():
         conversation_history.append(f"User: {user_input}")
         
         # Create a new agent for each interaction
-        coding_assistant = ToolCallingAgent(
+        coding_assistant = CodeAgent(
             name="PythonCodingAssistant",
             model=model,
             tools=[search_python_docs],
+            additional_authorized_imports=[matplotlib.pyplot, numpy, pandas],  # Example of allowing additional imports
+            
         )
         
         # Include conversation history in the prompt
@@ -70,5 +76,5 @@ def chat_with_coding_assistant():
         conversation_history.append(f"Assistant: {response}")
 
 if __name__ == "__main__":
-    print("Reminder: Ensure LM Studio is running with a model loaded on http://localhost:1234\n")
+    print("Reminder: Ensure LM Studio is running with a model loaded on http://127.0.0.1:1234\n")
     chat_with_coding_assistant() 

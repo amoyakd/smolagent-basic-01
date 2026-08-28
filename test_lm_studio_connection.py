@@ -9,7 +9,7 @@ def test_lm_studio_connection():
     print("Testing connection to LM Studio API...")
     
     # LM Studio API endpoint
-    api_url = "http://localhost:1234/v1/chat/completions"
+    api_url = "http://127.0.0.1:1234/v1/chat/completions"
     
     # Simple test message
     payload = {
@@ -18,7 +18,7 @@ def test_lm_studio_connection():
             {"role": "system", "content": "You are a helpful assistant."},
             {"role": "user", "content": "Hello, are you working?"}
         ],
-        "temperature": 0.7,
+        "temperature": 0.2,
         "max_tokens": 50
     }
     

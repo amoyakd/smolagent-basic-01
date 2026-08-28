@@ -6,7 +6,7 @@ from smolagents import OpenAIServerModel, ToolCallingAgent, tool
 # Configure the model to use LM Studio's local API endpoint
 model = OpenAIServerModel(
     model_id="local-model",  # This will use whatever model you have loaded in LM Studio
-    api_base="http://localhost:1234/v1",  # Default LM Studio API endpoint
+    api_base="http://127.0.0.1:1234/v1",  # Default LM Studio API endpoint
     api_key="not-needed",  # LM Studio doesn't require an API key by default
 )
 
@@ -108,5 +108,5 @@ def chat_with_research_assistant():
         conversation_history.append(f"Assistant: {response}")
 
 if __name__ == "__main__":
-    print("Reminder: Ensure LM Studio is running with a model loaded on http://localhost:1234\n")
+    print("Reminder: Ensure LM Studio is running with a model loaded on http://127.0.0.1:1234\n")
     chat_with_research_assistant() 
