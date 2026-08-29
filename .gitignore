@@ -38,4 +38,8 @@ Thumbs.db
 
 # Local configuration
 .env
-.env.local 
+.env.local
+
+*.png
+*.md
+*.csv
